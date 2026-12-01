@@ -37,8 +37,6 @@ h1{font-size:28px;line-height:1.15;margin:4px 0 0;font-weight:800;letter-spacing
 .dprin{font-size:20px;font-weight:800;letter-spacing:-.3px}
 .dsec{font-size:15px;font-weight:500;color:#8A7F75;margin-left:8px;letter-spacing:0}
 .cuenta{font-size:13px;font-weight:600;color:#8A7F75}
-.card{background:#fff;border:1px solid #E9E4DD;border-radius:16px;margin-bottom:12px;overflow:hidden}
-.fila{display:flex}
 .hora{flex:none;padding:16px 16px 16px 4px;text-align:right;white-space:nowrap}
 .hora small{display:block;font-size:12px;font-weight:600;color:#8A7F75}
 .hora b{display:block;font-size:17px;font-weight:800;color:#7A4E2D;letter-spacing:-.3px;line-height:1.15;margin-top:2px}
@@ -47,9 +45,29 @@ h1{font-size:28px;line-height:1.15;margin:4px 0 0;font-weight:800;letter-spacing
 .dir{display:flex;align-items:flex-start;gap:6px;margin-top:4px;line-height:1.4;font-size:15px;font-weight:500;color:#6E655C}
 .dir svg{flex:none;color:#A89D92;margin-top:2px}
 .nota{margin:0 16px 16px;background:#F6F4F1;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:500;color:#3D332B}
-.entra{display:flex;align-items:center;gap:8px;background:#FFF4D9;color:#7A5200;border-top:1px solid #F5E3B5;padding:10px 16px;font-size:15px;font-weight:500;line-height:1.35}
-.entra b{font-weight:700}
-.entra svg{flex:none}
+.card{background:#fff;border:1px solid #E9E4DD;border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(43,33,27,.04)}
+.cab{display:flex;gap:12px;padding:16px 16px 12px}
+.cab .info{flex:1;min-width:0;padding:0}
+.cab .hora{padding:0}
+.vent{margin:0 12px 12px;border-radius:14px;padding:12px 14px 12px;background:#F6F4F1}
+.vent.hoy{background:#FFF4D9}
+.ext{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.ext div{min-width:0}
+.ext small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75}
+.ext b{display:block;font-size:15px;font-weight:700;color:#2B211B;margin-top:1px;white-space:nowrap}
+.ext .der{text-align:right}
+.ext .izq b{font-size:18px;font-weight:800;color:#7A4E2D;letter-spacing:-.3px}
+.vent.hoy .ext .der small{color:#9A6B00}
+.vent.hoy .ext .der b{color:#7A5200}
+.pista{position:relative;height:10px;margin:10px 5px 0}
+.pista:before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;border-top:2px dashed #D6CEC4}
+.vent.hoy .pista:before{border-top:0;height:4px;top:3px;border-radius:2px;background:linear-gradient(90deg,#7A4E2D,#E0A21B)}
+.pista i{position:absolute;top:0;width:10px;height:10px;border-radius:50%;margin-left:-5px}
+.pista .a{left:0;background:#7A4E2D}
+.pista .b{left:100%;background:#fff;border:2px solid #C9BFB4;box-sizing:border-box}
+.vent.hoy .pista .b{background:#E0A21B;border:0}
+.lema{margin-top:10px;font-size:14px;font-weight:600;color:#6E655C}
+.vent.hoy .lema{color:#7A5200;font-weight:700}
 .vacio{margin:48px 8px;text-align:center;color:#8A7F75;font-size:17px;font-weight:600}
 .pie{text-align:center;color:#A89D92;font-size:13px;font-weight:500;margin-top:32px}
 </style>
@@ -70,6 +88,31 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function fecha(ymd) { return new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8))); }
 function ymdDe(d) { return d.getUTCFullYear() + ('0' + (d.getUTCMonth() + 1)).slice(-2) + ('0' + d.getUTCDate()).slice(-2); }
 function sumarDias(ymd, n) { var d = fecha(ymd); d.setUTCDate(d.getUTCDate() + n); return ymdDe(d); }
+
+function horaNum(t) {
+  var m = String(t).match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+  if (!m) return null;
+  var h = +m[1] % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0);
+  return h + (m[2] ? +m[2] / 60 : 0);
+}
+function diaCorto(ymd) {
+  var f = fecha(ymd);
+  return DIAS[f.getUTCDay()].toLowerCase() + ' ' + f.getUTCDate();
+}
+function ventana(x, hl, hv) {
+  var izq = '<div class="izq"><small>' + esc(hl) + '</small><b>' + esc(hv) + '</b></div>';
+  if (x.entra) {
+    var ini = horaNum(hv), horas = ini === null ? null : 16 - ini;
+    var lema = horas !== null && horas > 0 ? (horas === 1 ? 'Queda 1 hora para limpiar' : 'Quedan ' + (Math.round(horas * 2) / 2) + ' horas para limpiar') : 'Terminar antes de las 4 PM';
+    return '<div class="vent hoy"><div class="ext">' + izq + '<div class="der"><small>Llega huésped</small><b>4 PM</b></div></div>' +
+      '<div class="pista"><i class="a"></i><i class="b"></i></div><div class="lema">' + lema + '</div></div>';
+  }
+  var dias = x.prox ? Math.round((fecha(x.prox) - fecha(x.dia)) / 86400000) : null;
+  var der = (dias !== null && dias <= 21) ? '<small>Próxima llegada</small><b>' + diaCorto(x.prox) + '</b>' : '<small>Próxima llegada</small><b>Sin fecha</b>';
+  var lema = dias === 1 ? 'Nadie entra ese día, llegan al día siguiente' : 'Nadie entra ese día, sin apuro';
+  return '<div class="vent"><div class="ext">' + izq + '<div class="der">' + der + '</div></div>' +
+    '<div class="pista"><i class="a"></i><i class="b"></i></div><div class="lema">' + lema + '</div></div>';
+}
 
 function pintarHace() {
   if (!ultimo) return;
@@ -107,12 +150,11 @@ function pintar(d, sinConexion) {
     }
     var m = String(x.hora).match(/^desde\s+(.+)$/i);
     var hl = m ? 'Desde' : 'Hora', hv = m ? m[1] : x.hora;
-    h.push('<div class="card"><div class="fila"><div class="info"><div class="casa">' + esc(x.casa) + '</div>' +
+    h.push('<div class="card"><div class="cab"><div class="info"><div class="casa">' + esc(x.casa) + '</div>' +
       '<div class="dir">' + PIN + '<span>' + esc(x.dir).replace(', ', '<br>') + '</span></div></div>' +
-      '<div class="hora"><small>' + esc(hl) + '</small><b>' + esc(hv) + '</b></div></div>' +
+      '</div>' +
       (x.nota ? '<div class="nota">' + esc(x.nota) + '</div>' : '') +
-      (x.entra ? '<div class="entra">' + LLAVE + '<span><b>Entra un huésped a las 4 PM</b>, terminar antes</span></div>' : '') +
-      '</div>');
+      ventana(x, hl, hv) + '</div>');
   });
   h.push('<div class="pie">Se actualiza sola cada 5 minutos</div>');
   document.getElementById('lista').innerHTML = h.join('');
