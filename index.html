@@ -103,7 +103,7 @@ function pintar(d, sinConexion) {
       (x.entra ? '<div class="entra">' + LLAVE + '<span><b>Entra un huésped a las 4 PM</b>, terminar antes</span></div>' : '') +
       '</div>');
   });
-  h.push('<div class="pie">Se actualiza sola cada 30 minutos</div>');
+  h.push('<div class="pie">Se actualiza sola cada 5 minutos</div>');
   document.getElementById('lista').innerHTML = h.join('');
 }
 
@@ -126,7 +126,7 @@ function cargar() {
 }
 
 cargar();
-setInterval(cargar, 10 * 60 * 1000);
+setInterval(cargar, 5 * 60 * 1000);
 setInterval(pintarHace, 60 * 1000);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) cargar(); });
 </script>
