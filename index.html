@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Limpiezas</title>
+<meta name="theme-color" content="#7A4E2D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F4F1;color:#2B211B;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px}
+.top{background:#7A4E2D;color:#fff;padding:28px 0 22px}
+.top .in{max-width:480px;margin:0 auto;padding:0 16px}
+.marca{font-size:12px;font-weight:600;color:rgba(255,255,255,.7)}
+h1{font-size:28px;line-height:1.15;margin:4px 0 0;font-weight:800;letter-spacing:-.5px}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;background:rgba(255,255,255,.14);border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.upd i{width:8px;height:8px;border-radius:50%;background:#7BD89F;display:inline-block}
+.upd.old i{background:#F2B45C}
+.alerta{background:#FCE8E4;color:#8C2A1E;padding:12px 16px;border-radius:12px;margin-top:20px;font-size:15px;font-weight:700}
+.sem{margin:40px 0 0;font-size:13px;font-weight:700;color:#8A7F75}
+.dia{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid #E9E4DD}
+.sem+.dia{margin-top:12px}
+.dprin{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.dsec{font-size:15px;font-weight:500;color:#8A7F75;margin-left:8px;letter-spacing:0}
+.cuenta{font-size:13px;font-weight:600;color:#8A7F75}
+.card{background:#fff;border:1px solid #E9E4DD;border-radius:16px;margin-bottom:12px;overflow:hidden}
+.fila{display:flex}
+.hora{flex:none;padding:16px 16px 16px 4px;text-align:right;white-space:nowrap}
+.hora small{display:block;font-size:12px;font-weight:600;color:#8A7F75}
+.hora b{display:block;font-size:17px;font-weight:800;color:#7A4E2D;letter-spacing:-.3px;line-height:1.15;margin-top:2px}
+.info{flex:1;min-width:0;padding:16px}
+.casa{font-size:18px;font-weight:700;line-height:1.25}
+.dir{display:flex;align-items:flex-start;gap:6px;margin-top:4px;line-height:1.4;font-size:15px;font-weight:500;color:#6E655C}
+.dir svg{flex:none;color:#A89D92;margin-top:2px}
+.nota{margin:0 16px 16px;background:#F6F4F1;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:500;color:#3D332B}
+.entra{display:flex;align-items:center;gap:8px;background:#FFF4D9;color:#7A5200;border-top:1px solid #F5E3B5;padding:10px 16px;font-size:15px;font-weight:500;line-height:1.35}
+.entra b{font-weight:700}
+.entra svg{flex:none}
+.vacio{margin:48px 8px;text-align:center;color:#8A7F75;font-size:17px;font-weight:600}
+.pie{text-align:center;color:#A89D92;font-size:13px;font-weight:500;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><div class="marca">Marron Coffee House</div><h1>Calendario de limpieza</h1><div class="upd" id="upd"><i></i><span id="hace">Cargando…</span></div></div></div>
+<div class="wrap" id="lista"><div class="vacio">Cargando…</div></div>
+<script>
+var DATOS = 'https://script.google.com/macros/s/AKfycbyPAbzXqjOGfLhO1apHk6tFvuQ8FsMUyGs1P2-iEePpzrW5pFmtF4yNvrBQj6t5nsVW/exec?formato=json';
+var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+var ico = function (d) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+var PIN = ico('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>');
+var LLAVE = ico('<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M15 8l2 2"/>');
+var ultimo = null;
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function fecha(ymd) { return new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8))); }
+function ymdDe(d) { return d.getUTCFullYear() + ('0' + (d.getUTCMonth() + 1)).slice(-2) + ('0' + d.getUTCDate()).slice(-2); }
+function sumarDias(ymd, n) { var d = fecha(ymd); d.setUTCDate(d.getUTCDate() + n); return ymdDe(d); }
+
+function pintarHace() {
+  if (!ultimo) return;
+  var min = ultimo.act ? Math.round((Date.now() - ultimo.act) / 60000) : null;
+  var hace = min === null ? 'sin datos todavía' : (min < 1 ? 'recién' : (min < 60 ? 'hace ' + min + ' min' : 'hace ' + Math.round(min / 60) + ' h'));
+  document.getElementById('hace').textContent = 'Actualizado ' + hace;
+  document.getElementById('upd').className = 'upd' + ((min === null || min > 120) ? ' old' : '');
+}
+
+function pintar(d, sinConexion) {
+  ultimo = d;
+  pintarHace();
+  var min = d.act ? Math.round((Date.now() - d.act) / 60000) : null;
+  var h = [];
+  if (sinConexion || min === null || min > 120) h.push('<div class="alerta">Puede no estar al día. Confirmar con Gastón.</div>');
+  var items = d.items || [];
+  if (!items.length) h.push('<div class="vacio">No hay limpiezas en los próximos días.</div>');
+  var cuenta = {};
+  items.forEach(function (x) { cuenta[x.dia] = (cuenta[x.dia] || 0) + 1; });
+  var hoy = d.hoy;
+  var finSemana = sumarDias(hoy, 7 - ((fecha(hoy).getUTCDay() + 6) % 7));
+  var diaActual = '', marco = false;
+  items.forEach(function (x) {
+    if (x.dia < hoy) return;
+    if (x.dia !== diaActual) {
+      diaActual = x.dia;
+      if (!marco && x.dia >= finSemana) { marco = true; h.push('<div class="sem">Próximas semanas</div>'); }
+      var f = fecha(x.dia), dn = DIAS[f.getUTCDay()], fe = f.getUTCDate() + ' de ' + MESES[f.getUTCMonth()];
+      var prin, sec;
+      if (x.dia === hoy) { prin = 'Hoy'; sec = dn.toLowerCase() + ' ' + fe; }
+      else if (x.dia === sumarDias(hoy, 1)) { prin = 'Mañana'; sec = dn.toLowerCase() + ' ' + fe; }
+      else { prin = dn; sec = fe; }
+      var n = cuenta[x.dia];
+      h.push('<div class="dia"><div><span class="dprin">' + prin + '</span><span class="dsec">' + sec + '</span></div><span class="cuenta">' + n + (n === 1 ? ' casa' : ' casas') + '</span></div>');
+    }
+    var m = String(x.hora).match(/^desde\s+(.+)$/i);
+    var hl = m ? 'Desde' : 'Hora', hv = m ? m[1] : x.hora;
+    h.push('<div class="card"><div class="fila"><div class="info"><div class="casa">' + esc(x.casa) + '</div>' +
+      '<div class="dir">' + PIN + '<span>' + esc(x.dir).replace(', ', '<br>') + '</span></div></div>' +
+      '<div class="hora"><small>' + esc(hl) + '</small><b>' + esc(hv) + '</b></div></div>' +
+      (x.nota ? '<div class="nota">' + esc(x.nota) + '</div>' : '') +
+      (x.entra ? '<div class="entra">' + LLAVE + '<span><b>Entra un huésped a las 4 PM</b>, terminar antes</span></div>' : '') +
+      '</div>');
+  });
+  h.push('<div class="pie">Se actualiza sola cada 30 minutos</div>');
+  document.getElementById('lista').innerHTML = h.join('');
+}
+
+function cargar() {
+  fetch(DATOS + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      if (!d || !d.hoy) throw new Error('datos');
+      try { localStorage.setItem('limpiezas', JSON.stringify(d)); } catch (e) {}
+      pintar(d, false);
+    })
+    .catch(function () {
+      var g = null;
+      try { g = JSON.parse(localStorage.getItem('limpiezas')); } catch (e) {}
+      if (g && g.hoy) pintar(g, true);
+      else document.getElementById('lista').innerHTML = '<div class="vacio">No se pudo cargar. Probá de nuevo en un rato o avisale a Gastón.</div>';
+      document.getElementById('hace').textContent = 'Sin conexión';
+      document.getElementById('upd').className = 'upd old';
+    });
+}
+
+cargar();
+setInterval(cargar, 10 * 60 * 1000);
+setInterval(pintarHace, 60 * 1000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) cargar(); });
+</script>
+</body>
+</html>
