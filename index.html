@@ -259,7 +259,7 @@ function pintar(d, sinConexion) {
   reloj();
 }
 
-function pasadas(d) { return (d.hist || []).filter(function (x) { return x.dia < d.hoy; }); }
+function pasadas(d) { return (d.hist || []).filter(function (x) { return x.dia <= d.hoy; }); }
 function verTab(t) {
   document.getElementById('lista').hidden = t !== 'prox';
   document.getElementById('historial').hidden = t !== 'hist';
@@ -294,7 +294,7 @@ function pintarHist(d) {
     });
     h.push('</div>');
   });
-  h.push('<div class="pie">Cada limpieza se guarda cuando pasa el día</div>');
+  h.push('<div class="pie">Cada limpieza pasa acá a las 6 PM de ese día</div>');
   document.getElementById('historial').innerHTML = h.join('');
 }
 
