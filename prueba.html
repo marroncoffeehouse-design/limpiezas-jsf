@@ -6,17 +6,32 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Calendario de limpieza (prueba)</title>
 <meta name="theme-color" content="#7A4E2D">
+<meta name="description" content="Marron Coffee House · Limpiezas de los próximos días">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marron Coffee House">
+<meta property="og:title" content="Calendario de limpieza">
+<meta property="og:description" content="Marron Coffee House · Limpiezas de los próximos días">
+<meta property="og:url" content="https://marroncoffeehouse-design.github.io/limpiezas-jsf/">
+<meta property="og:image" content="https://marroncoffeehouse-design.github.io/limpiezas-jsf/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23F6EDE3%22/%3E%3Cpath%20d%3D%22M6%2038V20L16%2011l8%208%208-8%2010%209v18%22%20stroke%3D%22%237A4E2D%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2019v19%22%20stroke%3D%22%237A4E2D%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2211.5%22%20y%3D%2227%22%20width%3D%227%22%20height%3D%2211%22%20rx%3D%223.5%22%20fill%3D%22%23C0643B%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2227%22%20r%3D%223%22%20fill%3D%22%23C0643B%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F6F4F1;color:#2B211B;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:480px;margin:0 auto;padding:0 16px 32px}
-.top{background:#7A4E2D;color:#fff;padding:28px 0 22px}
-.top .in{max-width:480px;margin:0 auto;padding:0 16px}
-.marca{font-size:12px;font-weight:600;color:rgba(255,255,255,.7)}
-h1{font-size:28px;line-height:1.15;margin:4px 0 0;font-weight:800;letter-spacing:-.5px}
-.upd{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;background:rgba(255,255,255,.14);border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.top{background:#7A4E2D;color:#fff;padding:30px 0 26px}
+.top .in{max-width:480px;margin:0 auto;padding:0 16px;text-align:center}
+.marca{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.72)}
+h1{font-size:28px;line-height:1.15;margin:6px 0 0;font-weight:800;letter-spacing:-.5px}
+.fila-logo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.12);background:#F6EDE3;display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:40px;height:40px}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px;background:rgba(255,255,255,.14);border-radius:999px;font-size:13px;font-weight:600;color:#fff}
 .upd i{width:8px;height:8px;border-radius:50%;background:#7BD89F;display:inline-block}
 .upd.old i{background:#F2B45C}
 .alerta{background:#FCE8E4;color:#8C2A1E;padding:12px 16px;border-radius:12px;margin-top:20px;font-size:15px;font-weight:700}
@@ -55,15 +70,76 @@ h1{font-size:28px;line-height:1.15;margin:4px 0 0;font-weight:800;letter-spacing
 .pista .a{left:0;background:#7A4E2D}
 .pista .b{left:100%;background:#fff;border:2px solid #C9BFB4;box-sizing:border-box}
 .vent.hoy .pista .b{background:#E0A21B;border:0}
+.vent.vivo{transition:background .4s}
+.vent.vivo.v{background:#E7F5EC}.vent.vivo.n{background:#FFEFD9}.vent.vivo.r{background:#FDE6E2}
+.vent.vivo .pista:before{border-top:0;height:4px;top:3px;border-radius:2px;background:#DCD5CC}
+.vent.vivo .pista .f{position:absolute;top:3px;height:4px;border-radius:2px;right:0}
+.vent.vivo .pista .a{background:#DCD5CC}
+.vent.vivo .pista .ya{position:absolute;top:-2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.vent.vivo.v .f,.vent.vivo.v .ya,.vent.vivo.v .pista .b{background:#2E9B57}
+.vent.vivo.n .f,.vent.vivo.n .ya,.vent.vivo.n .pista .b{background:#E08A00}
+.vent.vivo.r .f,.vent.vivo.r .ya,.vent.vivo.r .pista .b{background:#D9412B}
+.vent.vivo .pista .b{border:0}
+.vent.vivo .lema{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.vent.vivo .lema b{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.vent.vivo.v .lema{color:#1E6B3B}.vent.vivo.n .lema{color:#8A5200}.vent.vivo.r .lema{color:#A52A18}
+.vent.vivo .ext .der small{color:#8A7F75}.vent.vivo .ext .der b{color:#2B211B}
 .lema{margin-top:10px;font-size:14px;font-weight:600;color:#6E655C}
 .vent.hoy .lema{color:#7A5200;font-weight:700}
+.pago{flex:none;text-align:right;white-space:nowrap}
+.pago small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75}
+.pago b{display:block;font-size:20px;font-weight:800;color:#2B211B;letter-spacing:-.4px;line-height:1.15;margin-top:1px}
+.tot{font-size:15px;font-weight:800;color:#7A4E2D;margin-left:8px}
+.resumen{background:#fff;border:1px solid #E9E4DD;border-radius:18px;margin-top:20px;padding:16px;display:flex;box-shadow:0 1px 2px rgba(43,33,27,.04)}
+.resumen>div{flex:1;min-width:0}
+.resumen>div+div{border-left:1px solid #E9E4DD;padding-left:16px;margin-left:16px}
+.resumen small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75}
+.resumen b{display:block;font-size:26px;font-weight:800;color:#7A4E2D;letter-spacing:-.6px;line-height:1.15;margin-top:4px}
+.resumen span{display:block;font-size:13px;font-weight:600;color:#8A7F75;margin-top:2px}
+.tabs{display:flex;gap:4px;background:#ECE6DF;border-radius:14px;padding:4px;margin-top:20px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#6E655C;padding:10px 8px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:#fff;color:#2B211B;box-shadow:0 1px 3px rgba(43,33,27,.1)}
+.mes{background:#fff;border:1px solid #E9E4DD;border-radius:18px;margin-top:16px;overflow:hidden;box-shadow:0 1px 2px rgba(43,33,27,.04)}
+.mcab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px}
+.mnom{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.msub{font-size:13px;font-weight:600;color:#8A7F75;margin-top:2px}
+.mcab .mtot{text-align:right}
+.mcab .mtot b{display:block;font-size:24px;font-weight:800;color:#7A4E2D;letter-spacing:-.5px;line-height:1.15}
+.mcab .mtot span{display:block;font-size:12px;font-weight:600;color:#8A7F75;margin-top:2px}
+.mvien{margin:0 16px 14px;background:#F6F4F1;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;color:#6E655C;display:flex;justify-content:space-between}
+.mvien b{color:#2B211B}
+.fh{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:baseline;padding:11px 16px;border-top:1px solid #F0EBE5;font-size:15px}
+.fh .fd{font-weight:600;color:#8A7F75}
+.fh .fc{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh .fm{font-weight:700}
+.tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#FFF4D9;color:#7A5200;font-size:11px;font-weight:700;vertical-align:middle;letter-spacing:0}
 .vacio{margin:48px 8px;text-align:center;color:#8A7F75;font-size:17px;font-weight:600}
+.etq{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:6px;letter-spacing:.2px}
+.etq.nueva{background:#E7F5EC;color:#1E6B3B}
+.etq.cambio{background:#E4EEFB;color:#1F4E8C}
+.etq.canc{background:#FDE6E2;color:#A52A18}
+.card.cancelada{background:#FBF9F7;border-style:dashed;box-shadow:none}
+.card.cancelada .casa,.card.cancelada .dir span{text-decoration:line-through;color:#A89D92}
+.nolimp{margin:0 16px 14px;font-size:14px;font-weight:700;color:#A52A18}
+.term{margin:0 12px 12px}
+.term button{width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.term .si{background:#7A4E2D;color:#fff}
+.term .off{background:#ECE6DF;color:#8A7F75;cursor:default}
+.term .preg{font-size:15px;font-weight:700;margin:2px 2px 8px;text-align:center}
+.term .conf{display:flex;gap:8px}
+.term .conf button{flex:1}
+.term .no{background:#ECE6DF;color:#2B211B}
+.term .err{font-size:13px;font-weight:700;color:#A52A18;text-align:center;margin-top:6px}
+.hecha{margin:0 12px 12px;border-radius:14px;padding:13px 14px;background:#E7F5EC;color:#1E6B3B;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:800}
+.hecha button{border:0;background:none;color:#1E6B3B;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px}
+.fh .fc small{font-weight:600;color:#2E9B57;margin-left:6px}
+.demo{background:#FFF4D9;color:#7A5200;padding:10px 14px;border-radius:12px;margin-top:16px;font-size:14px;font-weight:700;text-align:center}
 .pie{text-align:center;color:#A89D92;font-size:13px;font-weight:500;margin-top:32px}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><div class="marca">Marron Coffee House</div><h1>Calendario de limpieza</h1><div class="upd" id="upd"><i></i><span id="hace">Cargando…</span></div></div></div>
-<div class="wrap" id="lista"><div class="vacio">Cargando…</div></div>
+<div class="top"><div class="in"><div class="fila-logo"><div class="logo"><svg viewBox="0 0 48 48" fill="none"><path d="M6 38V20L16 11l8 8 8-8 10 9v18" stroke="#7A4E2D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 19v19" stroke="#7A4E2D" stroke-width="4.2" stroke-linecap="round"/><rect x="11.5" y="27" width="7" height="11" rx="3.5" fill="#C0643B"/><circle cx="33" cy="27" r="3" fill="#C0643B"/></svg></div><div><div class="marca">Marron Coffee House</div><h1>Calendario de limpieza</h1></div></div><div class="upd" id="upd"><i></i><span id="hace">Cargando…</span></div></div></div>
+<div class="wrap"><div class="tabs"><button id="t-prox" class="on" onclick="verTab('prox')">Próximas</button><button id="t-hist" onclick="verTab('hist')">Historial</button></div><div id="lista"><div class="vacio">Cargando…</div></div><div id="historial" hidden></div></div>
 <script>
 var DATOS = 'https://script.google.com/macros/s/AKfycbyPAbzXqjOGfLhO1apHk6tFvuQ8FsMUyGs1P2-iEePpzrW5pFmtF4yNvrBQj6t5nsVW/exec?formato=json';
 var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -72,6 +148,7 @@ var ico = function (d) { return '<svg width="16" height="16" viewBox="0 0 24 24"
 var PIN = ico('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>');
 var LLAVE = ico('<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M15 8l2 2"/>');
 var ultimo = null;
+var DEMO = true;
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function fecha(ymd) { return new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8))); }
@@ -93,6 +170,10 @@ function ventana(x, hl, hv) {
   if (x.entra) {
     var ini = horaNum(hv), horas = ini === null ? null : 16 - ini;
     var lema = horas !== null && horas > 0 ? (horas === 1 ? 'Queda 1 hora para limpiar' : 'Quedan ' + (Math.round(horas * 2) / 2) + ' horas para limpiar') : 'Terminar antes de las 4 PM';
+    if (ultimo && x.dia === ultimo.hoy && ini !== null) {
+      return '<div class="vent hoy vivo" data-ini="' + ini + '"><div class="ext">' + izq + '<div class="der"><small>Llega huésped</small><b>4 PM</b></div></div>' +
+        '<div class="pista"><i class="f"></i><i class="a"></i><i class="b"></i><i class="ya"></i></div><div class="lema"></div></div>';
+    }
     return '<div class="vent hoy"><div class="ext">' + izq + '<div class="der"><small>Llega huésped</small><b>4 PM</b></div></div>' +
       '<div class="pista"><i class="a"></i><i class="b"></i></div><div class="lema">' + lema + '</div></div>';
   }
@@ -101,6 +182,86 @@ function ventana(x, hl, hv) {
   var lema = dias === 1 ? 'Nadie entra ese día, llegan al día siguiente' : 'Nadie entra ese día, sin apuro';
   return '<div class="vent"><div class="ext">' + izq + '<div class="der">' + der + '</div></div>' +
     '<div class="pista"><i class="a"></i><i class="b"></i></div><div class="lema">' + lema + '</div></div>';
+}
+
+
+function horaHouston() {
+  if (window.HORA_PRUEBA != null) return window.HORA_PRUEBA;
+  var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  var h = 0, m = 0; p.forEach(function (x) { if (x.type === 'hour') h = +x.value; if (x.type === 'minute') m = +x.value; });
+  return h + m / 60;
+}
+function reloj() {
+  var ahora = horaHouston();
+  var vs = document.querySelectorAll('.vent.vivo');
+  for (var i = 0; i < vs.length; i++) {
+    var v = vs[i], ini = +v.getAttribute('data-ini'), fin = 16, total = fin - ini;
+    var desde = Math.max(ahora, ini), resta = fin - desde, pos = Math.min(1, Math.max(0, (desde - ini) / total));
+    var est = resta > 3 ? 'v' : (resta > 2 ? 'n' : 'r');
+    v.className = 'vent hoy vivo ' + est;
+    v.querySelector('.f').style.left = (pos * 100) + '%';
+    v.querySelector('.ya').style.left = (pos * 100) + '%';
+    v.querySelector('.ya').style.display = ahora > ini && resta > 0 ? '' : 'none';
+    var hh = Math.floor(resta + 1e-9), mm = Math.round((resta - hh) * 60);
+    if (mm === 60) { hh++; mm = 0; }
+    var txt = resta <= 0 ? 'Ya están por llegar' : (ahora < ini ? 'Desde las ' + v.querySelector('.izq b').textContent + ' tenés' : 'Quedan para limpiar');
+    var cant = resta <= 0 ? '' : (hh ? hh + ' h' : '') + (hh && mm ? ' ' : '') + (mm ? mm + ' min' : '');
+    v.querySelector('.lema').innerHTML = '<span>' + txt + '</span><b>' + cant + '</b>';
+  }
+}
+function pago(x) {
+  var t = (x.dir || '') + ' ' + (x.casa || '');
+  if (/truxillo|trendy|urban/i.test(t)) return 90;
+  if (/new orleans|modern|scandi/i.test(t)) return 110;
+  return null;
+}
+function plata(n) { return '$' + n.toLocaleString('en-US'); }
+function limp(n) { return n + (n === 1 ? ' limpieza' : ' limpiezas'); }
+
+var confirmando = {}, guardando = {}, errores = {}, finLocal = {};
+function claveDe(x) { return x.dia + '|' + x.casa; }
+function buscar(k) { var r = null; ((ultimo && ultimo.items) || []).forEach(function (x) { if (claveDe(x) === k) r = x; }); return r; }
+function antesTxt(ymd) { var f = fecha(ymd); return DIAS[f.getUTCDay()].toLowerCase() + ' ' + f.getUTCDate(); }
+function etiqueta(x) {
+  if (!x.marca) return '';
+  if (x.marca.tipo === 'nueva') return '<span class="etq nueva">Nueva</span>';
+  if (x.marca.tipo === 'cambio') return '<span class="etq cambio">Cambió, antes era ' + esc(antesTxt(x.marca.antes)) + '</span>';
+  return '';
+}
+function botonTermine(x, hv) {
+  var k = claveDe(x), ka = esc(k).replace(/'/g, '&#39;');
+  if (x.fin) return '<div class="hecha"><span>Terminada ' + esc(x.fin) + '</span><button onclick="marcar(\'' + ka + '\',\'deshacer\')">Deshacer</button></div>';
+  if (guardando[k]) return '<div class="term"><button class="off">Guardando…</button></div>';
+  if (confirmando[k]) return '<div class="term"><div class="preg">¿Terminaste ' + esc(x.casa) + '?</div><div class="conf">' +
+    '<button class="no" onclick="noConf(\'' + ka + '\')">No</button><button class="si" onclick="marcar(\'' + ka + '\',\'terminar\')">Sí, terminé</button></div></div>';
+  var ini = horaNum(hv);
+  return '<div class="term" data-ini="' + (ini === null ? 0 : ini) + '" data-k="' + esc(k) + '" data-h="' + esc(hv) + '"></div>' +
+    (errores[k] ? '<div class="term"><div class="err">No se pudo guardar. Probá de nuevo.</div></div>' : '');
+}
+function pintarBotones() {
+  var ahora = horaHouston(), bs = document.querySelectorAll('.term[data-ini]');
+  for (var i = 0; i < bs.length; i++) {
+    var b = bs[i], ini = +b.getAttribute('data-ini'), k = b.getAttribute('data-k');
+    var ka = k.replace(/\\/g, '').replace(/'/g, '&#39;');
+    b.innerHTML = ahora >= ini ? '<button class="si" onclick="toque(\'' + ka + '\')">Terminé</button>'
+      : '<button class="off" disabled>Terminé, desde las ' + esc(b.getAttribute('data-h')) + '</button>';
+  }
+}
+function toque(k) { confirmando[k] = 1; delete errores[k]; pintar(ultimo, false); }
+function noConf(k) { delete confirmando[k]; pintar(ultimo, false); }
+function horaAhoraTxt() {
+  return new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }).format(new Date());
+}
+function marcar(k, accion) {
+  var x = buscar(k); if (!x) return;
+  delete confirmando[k]; delete errores[k];
+  if (DEMO) { finLocal[k] = accion === 'terminar' ? horaAhoraTxt() : ''; pintar(ultimo, false); return; }
+  guardando[k] = 1; pintar(ultimo, false);
+  fetch(DATOS.split('?')[0] + '?accion=' + accion + '&dia=' + encodeURIComponent(x.dia) + '&casa=' + encodeURIComponent(x.casa) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (res) { if (!res || !res.ok) throw new Error('no'); finLocal[k] = res.fin || ''; })
+    .catch(function () { errores[k] = 1; })
+    .then(function () { delete guardando[k]; pintar(ultimo, false); });
 }
 
 function pintarHace() {
@@ -118,13 +279,32 @@ function pintar(d, sinConexion) {
   var h = [];
   if (sinConexion || min === null || min > 120) h.push('<div class="alerta">Puede no estar al día. Confirmar con Gastón.</div>');
   var items = d.items || [];
+  items.forEach(function (x) { var k = claveDe(x); if (k in finLocal) x.fin = finLocal[k]; });
+  var vis = items.concat((d.canc || []).map(function (c) { return { dia: c.dia, casa: c.casa, dir: c.dir, cancelada: true }; }))
+    .sort(function (a, b) { return a.dia < b.dia ? -1 : (a.dia > b.dia ? 1 : 0); });
   if (!items.length) h.push('<div class="vacio">No hay limpiezas en los próximos días.</div>');
-  var cuenta = {};
-  items.forEach(function (x) { cuenta[x.dia] = (cuenta[x.dia] || 0) + 1; });
+  var cuenta = {}, suma = {};
   var hoy = d.hoy;
   var finSemana = sumarDias(hoy, 7 - ((fecha(hoy).getUTCDay() + 6) % 7));
-  var diaActual = '', marco = false;
+  var iniSemana = sumarDias(hoy, -((fecha(hoy).getUTCDay() + 6) % 7));
+  var mes = hoy.slice(0, 6);
+  var semP = 0, semN = 0, mesP = 0, mesN = 0;
   items.forEach(function (x) {
+    cuenta[x.dia] = (cuenta[x.dia] || 0) + 1;
+    if (x.dia < hoy) return;
+    suma[x.dia] = (suma[x.dia] || 0) + (pago(x) || 0);
+  });
+  pasadas(d).concat(items.filter(function (x) { return x.dia >= hoy; })).forEach(function (x) {
+    var p = pago(x) || 0;
+    if (x.dia >= iniSemana && x.dia < finSemana) { semP += p; semN++; }
+    if (x.dia.slice(0, 6) === mes) { mesP += p; mesN++; }
+  });
+  var nomMes = MESES[+mes.slice(4, 6) - 1];
+  h.push('<div class="resumen"><div><small>Esta semana</small><b>' + plata(semP) + '</b><span>' + limp(semN) + '</span></div>' +
+    '<div><small>' + nomMes.charAt(0).toUpperCase() + nomMes.slice(1) + '</small><b>' + plata(mesP) + '</b><span>' + limp(mesN) + '</span></div></div>');
+  if (DEMO) h.push('<div class="demo">Prueba con ejemplos. Lo que toques acá no se guarda.</div>');
+  var diaActual = '', marco = false;
+  vis.forEach(function (x) {
     if (x.dia < hoy) return;
     if (x.dia !== diaActual) {
       diaActual = x.dia;
@@ -134,28 +314,90 @@ function pintar(d, sinConexion) {
       if (x.dia === hoy) { prin = 'Hoy'; sec = dn.toLowerCase() + ' ' + fe; }
       else if (x.dia === sumarDias(hoy, 1)) { prin = 'Mañana'; sec = dn.toLowerCase() + ' ' + fe; }
       else { prin = dn; sec = fe; }
-      var n = cuenta[x.dia];
-      h.push('<div class="dia"><div><span class="dprin">' + prin + '</span><span class="dsec">' + sec + '</span></div><span class="cuenta">' + n + (n === 1 ? ' casa' : ' casas') + '</span></div>');
+      var n = cuenta[x.dia] || 0;
+      h.push('<div class="dia"><div><span class="dprin">' + prin + '</span><span class="dsec">' + sec + '</span></div><span class="cuenta">' + (n ? n + (n === 1 ? ' casa' : ' casas') : 'Sin limpieza') + (suma[x.dia] ? '<span class="tot">' + plata(suma[x.dia]) + '</span>' : '') + '</span></div>');
+    }
+    if (x.cancelada) {
+      h.push('<div class="card cancelada"><div class="cab"><div class="info"><span class="etq canc">Cancelada</span><div class="casa">' + esc(x.casa) + '</div>' +
+        '<div class="dir">' + PIN + '<span>' + esc(x.dir).replace(', ', '<br>') + '</span></div></div></div><div class="nolimp">Ya no hay que limpiar</div></div>');
+      return;
     }
     var m = String(x.hora).match(/^desde\s+(.+)$/i);
     var hl = m ? 'Desde' : 'Hora', hv = m ? m[1] : x.hora;
-    h.push('<div class="card"><div class="cab"><div class="info"><div class="casa">' + esc(x.casa) + '</div>' +
+    h.push('<div class="card"><div class="cab"><div class="info">' + etiqueta(x) + '<div class="casa">' + esc(x.casa) + '</div>' +
       '<div class="dir">' + PIN + '<span>' + esc(x.dir).replace(', ', '<br>') + '</span></div></div>' +
-      '</div>' +
+      (pago(x) ? '<div class="pago"><small>Ganás</small><b>' + plata(pago(x)) + '</b></div>' : '') + '</div>' +
       (x.nota ? '<div class="nota">' + esc(x.nota) + '</div>' : '') +
-      ventana(x, hl, hv) + '</div>');
+      (x.fin ? '' : ventana(x, hl, hv)) + (x.dia === hoy ? botonTermine(x, hv) : '') + '</div>');
   });
-  h.push('<div class="pie">Se actualiza sola cada 5 minutos</div>');
+  h.push('<div class="pie">Montos por limpieza, sin contar horas extra<br>Se actualiza sola cada 5 minutos</div>');
   document.getElementById('lista').innerHTML = h.join('');
+  pintarHist(d);
+  reloj();
+  pintarBotones();
 }
 
+function pasadas(d) { return (d.hist || []).filter(function (x) { return x.dia <= d.hoy; }); }
+function verTab(t) {
+  document.getElementById('lista').hidden = t !== 'prox';
+  document.getElementById('historial').hidden = t !== 'hist';
+  document.getElementById('t-prox').className = t === 'prox' ? 'on' : '';
+  document.getElementById('t-hist').className = t === 'hist' ? 'on' : '';
+  try { localStorage.setItem('tab', t); } catch (e) {}
+}
+function pintarHist(d) {
+  var hoy = d.hoy, mesHoy = hoy.slice(0, 6), grupos = {}, orden = [];
+  pasadas(d).forEach(function (x) {
+    var m = x.dia.slice(0, 6);
+    if (!grupos[m]) { grupos[m] = []; orden.push(m); }
+    grupos[m].push(x);
+  });
+  if (orden.indexOf(mesHoy) < 0) { grupos[mesHoy] = []; orden.push(mesHoy); }
+  orden.sort().reverse();
+  var vienen = (d.items || []).filter(function (x) { return x.dia >= hoy && x.dia.slice(0, 6) === mesHoy; });
+  var h = [];
+  orden.forEach(function (m) {
+    var lista = grupos[m].sort(function (a, b) { return a.dia < b.dia ? 1 : -1; });
+    var tot = 0; lista.forEach(function (x) { tot += pago(x) || 0; });
+    var nom = MESES[+m.slice(4, 6) - 1]; nom = nom.charAt(0).toUpperCase() + nom.slice(1) + ' ' + m.slice(0, 4);
+    var ahora = m === mesHoy;
+    h.push('<div class="mes"><div class="mcab"><div><div class="mnom">' + nom + (d.histEjemplo && !ahora ? '<span class="tag">Ejemplo</span>' : '') + '</div><div class="msub">' +
+      (ahora ? 'Mes en curso' : limp(lista.length)) + '</div></div><div class="mtot"><b>' + plata(tot) + '</b><span>' + (ahora ? limp(lista.length) + ' hechas' : 'Ganado') + '</span></div></div>');
+    if (ahora && vienen.length) {
+      var pv = 0; vienen.forEach(function (x) { pv += pago(x) || 0; });
+      h.push('<div class="mvien"><span>Por venir este mes, ' + limp(vienen.length) + '</span><b>' + plata(pv) + '</b></div>');
+    }
+    lista.forEach(function (x) {
+      var fx = fecha(x.dia); h.push('<div class="fh"><span class="fd">' + DIAS[fx.getUTCDay()].slice(0, 3) + ' ' + fx.getUTCDate() + '</span><span class="fc">' + esc(x.casa) + (x.fin ? '<small>' + esc(x.fin) + '</small>' : '') + '</span><span class="fm">' + plata(pago(x) || 0) + '</span></div>');
+    });
+    h.push('</div>');
+  });
+  h.push('<div class="pie">Cada limpieza pasa acá a las 6 PM de ese día</div>');
+  document.getElementById('historial').innerHTML = h.join('');
+}
+
+function demo(d) {
+  d = JSON.parse(JSON.stringify(d));
+  var fut = d.items.filter(function (x) { return x.dia > d.hoy; });
+  d.items.unshift({ dia: d.hoy, casa: 'Trendy Boho Stay', dir: '2905 Truxillo St', hora: 'Desde 8 AM', entra: true, prox: d.hoy, nota: '' });
+  if (fut[0]) fut[0].marca = { tipo: 'nueva' };
+  if (fut[1]) fut[1].marca = { tipo: 'cambio', antes: sumarDias(fut[1].dia, -1) };
+  var c = fut[2] || fut[0];
+  if (c) {
+    var casas = [['Scandinavian Escape', '4009 New Orleans St, Unidad B'], ['Modern Retreat', '4009 New Orleans St, Unidad A'], ['Urban Boho Escape', '2907 Truxillo St'], ['Trendy Boho Stay', '2905 Truxillo St']];
+    var usadas = {}; d.items.forEach(function (x) { if (x.dia === c.dia) usadas[x.casa] = 1; });
+    var cs = casas.filter(function (q) { return !usadas[q[0]]; })[0] || casas[0];
+    d.canc = [{ dia: c.dia, casa: cs[0], dir: cs[1] }];
+  }
+  return d;
+}
 function cargar() {
   fetch(DATOS + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       if (!d || !d.hoy) throw new Error('datos');
       try { localStorage.setItem('limpiezas', JSON.stringify(d)); } catch (e) {}
-      pintar(d, false);
+      pintar(DEMO ? demo(d) : d, false);
     })
     .catch(function () {
       var g = null;
@@ -170,6 +412,7 @@ function cargar() {
 cargar();
 setInterval(cargar, 5 * 60 * 1000);
 setInterval(pintarHace, 60 * 1000);
+setInterval(function () { reloj(); pintarBotones(); }, 30 * 1000);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) cargar(); });
 </script>
 </body>
