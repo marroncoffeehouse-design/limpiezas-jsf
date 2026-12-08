@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editar limpiezas</title>
+<meta name="theme-color" content="#7A4E2D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23F6EDE3%22/%3E%3Cpath%20d%3D%22M6%2038V20L16%2011l8%208%208-8%2010%209v18%22%20stroke%3D%22%237A4E2D%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M24%2019v19%22%20stroke%3D%22%237A4E2D%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2211.5%22%20y%3D%2227%22%20width%3D%227%22%20height%3D%2211%22%20rx%3D%223.5%22%20fill%3D%22%23C0643B%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2227%22%20r%3D%223%22%20fill%3D%22%23C0643B%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F4F1;color:#2B211B;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px}
+.top{background:#7A4E2D;color:#fff;padding:30px 0 26px}
+.top .in{max-width:480px;margin:0 auto;padding:0 16px;text-align:center}
+.marca{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.72)}
+h1{font-size:28px;line-height:1.15;margin:6px 0 0;font-weight:800;letter-spacing:-.5px}
+.fila-logo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.12);background:#F6EDE3;display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:40px;height:40px}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px;background:rgba(255,255,255,.14);border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.upd i{width:8px;height:8px;border-radius:50%;background:#7BD89F;display:inline-block}
+.upd.old i{background:#F2B45C}
+.alerta{background:#FCE8E4;color:#8C2A1E;padding:12px 16px;border-radius:12px;margin-top:20px;font-size:15px;font-weight:700}
+.sem{margin:40px 0 0;font-size:13px;font-weight:700;color:#8A7F75}
+.dia{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid #E9E4DD}
+.sem+.dia{margin-top:12px}
+.dprin{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.dsec{font-size:15px;font-weight:500;color:#8A7F75;margin-left:8px;letter-spacing:0}
+.cuenta{font-size:13px;font-weight:600;color:#8A7F75}
+.hora{flex:none;padding:16px 16px 16px 4px;text-align:right;white-space:nowrap}
+.hora small{display:block;font-size:12px;font-weight:600;color:#8A7F75}
+.hora b{display:block;font-size:17px;font-weight:800;color:#7A4E2D;letter-spacing:-.3px;line-height:1.15;margin-top:2px}
+.info{flex:1;min-width:0;padding:16px}
+.casa{font-size:18px;font-weight:700;line-height:1.25}
+.dir{display:flex;align-items:flex-start;gap:6px;margin-top:4px;line-height:1.4;font-size:15px;font-weight:500;color:#6E655C}
+.dir svg{flex:none;color:#A89D92;margin-top:2px}
+.nota{margin:0 16px 16px;background:#F6F4F1;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:500;color:#3D332B}
+.card{background:#fff;border:1px solid #E9E4DD;border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(43,33,27,.04)}
+.cab{display:flex;gap:12px;padding:16px 16px 12px}
+.cab .info{flex:1;min-width:0;padding:0}
+.cab .hora{padding:0}
+.vent{margin:0 12px 12px;border-radius:14px;padding:12px 14px 12px;background:#F6F4F1}
+.vent.hoy{background:#FFF4D9}
+.ext{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.ext div{min-width:0}
+.ext small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75}
+.ext b{display:block;font-size:15px;font-weight:700;color:#2B211B;margin-top:1px;white-space:nowrap}
+.ext .der{text-align:right}
+.ext .izq b{font-size:18px;font-weight:800;color:#7A4E2D;letter-spacing:-.3px}
+.vent.hoy .ext .der small{color:#9A6B00}
+.vent.hoy .ext .der b{color:#7A5200}
+.pista{position:relative;height:10px;margin:10px 5px 0}
+.pista:before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;border-top:2px dashed #D6CEC4}
+.vent.hoy .pista:before{border-top:0;height:4px;top:3px;border-radius:2px;background:linear-gradient(90deg,#7A4E2D,#E0A21B)}
+.pista i{position:absolute;top:0;width:10px;height:10px;border-radius:50%;margin-left:-5px}
+.pista .a{left:0;background:#7A4E2D}
+.pista .b{left:100%;background:#fff;border:2px solid #C9BFB4;box-sizing:border-box}
+.vent.hoy .pista .b{background:#E0A21B;border:0}
+.vent.vivo{transition:background .4s}
+.vent.vivo.v{background:#E7F5EC}.vent.vivo.n{background:#FFEFD9}.vent.vivo.r{background:#FDE6E2}
+.vent.vivo .pista:before{border-top:0;height:4px;top:3px;border-radius:2px;background:#DCD5CC}
+.vent.vivo .pista .f{position:absolute;top:3px;height:4px;border-radius:2px;right:0}
+.vent.vivo .pista .a{background:#DCD5CC}
+.vent.vivo .pista .ya{position:absolute;top:-2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.vent.vivo.v .f,.vent.vivo.v .ya,.vent.vivo.v .pista .b{background:#2E9B57}
+.vent.vivo.n .f,.vent.vivo.n .ya,.vent.vivo.n .pista .b{background:#E08A00}
+.vent.vivo.r .f,.vent.vivo.r .ya,.vent.vivo.r .pista .b{background:#D9412B}
+.vent.vivo .pista .b{border:0}
+.vent.vivo .lema{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.vent.vivo .lema b{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.vent.vivo.v .lema{color:#1E6B3B}.vent.vivo.n .lema{color:#8A5200}.vent.vivo.r .lema{color:#A52A18}
+.vent.vivo .ext .der small{color:#8A7F75}.vent.vivo .ext .der b{color:#2B211B}
+.lema{margin-top:10px;font-size:14px;font-weight:600;color:#6E655C}
+.vent.hoy .lema{color:#7A5200;font-weight:700}
+.pago{flex:none;text-align:right;white-space:nowrap}
+.pago small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75}
+.pago b{display:block;font-size:20px;font-weight:800;color:#2B211B;letter-spacing:-.4px;line-height:1.15;margin-top:1px}
+.tot{font-size:15px;font-weight:800;color:#7A4E2D;margin-left:8px}
+.resumen{background:#fff;border:1px solid #E9E4DD;border-radius:18px;margin-top:20px;padding:16px;display:flex;box-shadow:0 1px 2px rgba(43,33,27,.04)}
+.resumen>div{flex:1;min-width:0}
+.resumen>div+div{border-left:1px solid #E9E4DD;padding-left:16px;margin-left:16px}
+.resumen small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75}
+.resumen b{display:block;font-size:26px;font-weight:800;color:#7A4E2D;letter-spacing:-.6px;line-height:1.15;margin-top:4px}
+.resumen span{display:block;font-size:13px;font-weight:600;color:#8A7F75;margin-top:2px}
+.tabs{display:flex;gap:4px;background:#ECE6DF;border-radius:14px;padding:4px;margin-top:20px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#6E655C;padding:10px 8px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:#fff;color:#2B211B;box-shadow:0 1px 3px rgba(43,33,27,.1)}
+.mes{background:#fff;border:1px solid #E9E4DD;border-radius:18px;margin-top:16px;overflow:hidden;box-shadow:0 1px 2px rgba(43,33,27,.04)}
+.mcab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px}
+.mnom{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.msub{font-size:13px;font-weight:600;color:#8A7F75;margin-top:2px}
+.mcab .mtot{text-align:right}
+.mcab .mtot b{display:block;font-size:24px;font-weight:800;color:#7A4E2D;letter-spacing:-.5px;line-height:1.15}
+.mcab .mtot span{display:block;font-size:12px;font-weight:600;color:#8A7F75;margin-top:2px}
+.mvien{margin:0 16px 14px;background:#F6F4F1;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;color:#6E655C;display:flex;justify-content:space-between}
+.mvien b{color:#2B211B}
+.fh{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:baseline;padding:11px 16px;border-top:1px solid #F0EBE5;font-size:15px}
+.fh .fd{font-weight:600;color:#8A7F75}
+.fh .fc{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh .fm{font-weight:700}
+.tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#FFF4D9;color:#7A5200;font-size:11px;font-weight:700;vertical-align:middle;letter-spacing:0}
+.vacio{margin:48px 8px;text-align:center;color:#8A7F75;font-size:17px;font-weight:600}
+.pie{text-align:center;color:#A89D92;font-size:13px;font-weight:500;margin-top:32px}
+.dia .cuenta{font-size:14px;font-weight:600;color:#8A7F75}
+.agregar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:20px;border:1.5px dashed #D6C6B6;background:transparent;color:#7A4E2D;border-radius:14px;padding:13px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.editar{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #E4D9CD;background:#FBF8F4;color:#7A4E2D;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.editar:active{background:#F3ECE4}
+.editar svg{flex:none}
+.card.abierta{border-color:#7A4E2D;box-shadow:0 2px 10px rgba(122,78,45,.15)}
+.card.nueva{margin-top:20px;border-color:#7A4E2D}
+.ed{padding:4px 16px 16px}
+.ed label{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8A7F75;margin-top:12px}
+.ed input,.ed select{display:block;width:100%;margin-top:6px;border:1px solid #DCD5CC;border-radius:10px;padding:12px;font:inherit;font-size:16px;font-weight:600;color:#2B211B;background:#fff;text-transform:none;letter-spacing:0;-webkit-appearance:none;appearance:none}
+.ed .bts{display:flex;gap:8px;margin-top:16px}
+.ed .bts button{flex:1;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.ed .si{background:#7A4E2D;color:#fff}.ed .no{background:#ECE6DF;color:#2B211B}.ed .rojo{background:#C0392B;color:#fff}
+.ed .quitar{display:block;width:100%;margin-top:12px;border:0;background:none;color:#A52A18;font:inherit;font-size:15px;font-weight:700;padding:8px;cursor:pointer}
+.ed .preg{font-size:16px;font-weight:700;text-align:center;margin-top:6px}
+.etq{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:6px}
+.etq.man{background:#E4EEFB;color:#1F4E8C}
+.ok{background:#E7F5EC;color:#1E6B3B;padding:12px 14px;border-radius:12px;margin-top:16px;font-size:15px;font-weight:700;text-align:center}
+.demo{background:#FFF4D9;color:#7A5200;padding:10px 14px;border-radius:12px;margin-top:20px;font-size:14px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><div class="fila-logo"><div class="logo"><svg viewBox="0 0 48 48" fill="none"><path d="M6 38V20L16 11l8 8 8-8 10 9v18" stroke="#7A4E2D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 19v19" stroke="#7A4E2D" stroke-width="4.2" stroke-linecap="round"/><rect x="11.5" y="27" width="7" height="11" rx="3.5" fill="#C0643B"/><circle cx="33" cy="27" r="3" fill="#C0643B"/></svg></div><div><div class="marca">Marron Coffee House</div><h1>Editar limpiezas</h1></div></div><div class="upd" id="upd"><i></i><span id="hace">Cargando…</span></div></div></div>
+<div class="wrap"><div id="lista"><div class="vacio">Cargando…</div></div></div>
+<script>
+var DATOS = 'https://script.google.com/macros/s/AKfycbyPAbzXqjOGfLhO1apHk6tFvuQ8FsMUyGs1P2-iEePpzrW5pFmtF4yNvrBQj6t5nsVW/exec?formato=json';
+var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+var ico = function (d) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+var PIN = ico('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>');
+var LLAVE = ico('<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M15 8l2 2"/>');
+var ultimo = null;
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function fecha(ymd) { return new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8))); }
+function ymdDe(d) { return d.getUTCFullYear() + ('0' + (d.getUTCMonth() + 1)).slice(-2) + ('0' + d.getUTCDate()).slice(-2); }
+function sumarDias(ymd, n) { var d = fecha(ymd); d.setUTCDate(d.getUTCDate() + n); return ymdDe(d); }
+
+function horaNum(t) {
+  var m = String(t).match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+  if (!m) return null;
+  var h = +m[1] % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0);
+  return h + (m[2] ? +m[2] / 60 : 0);
+}
+function diaCorto(ymd) {
+  var f = fecha(ymd);
+  return DIAS[f.getUTCDay()].toLowerCase() + ' ' + f.getUTCDate();
+}
+function ventana(x, hl, hv) {
+  var izq = '<div class="izq"><small>' + esc(hl) + '</small><b>' + esc(hv) + '</b></div>';
+  if (x.entra) {
+    var ini = horaNum(hv), horas = ini === null ? null : 16 - ini;
+    var lema = horas !== null && horas > 0 ? (horas === 1 ? 'Queda 1 hora para limpiar' : 'Quedan ' + (Math.round(horas * 2) / 2) + ' horas para limpiar') : 'Terminar antes de las 4 PM';
+    if (ultimo && x.dia === ultimo.hoy && ini !== null) {
+      return '<div class="vent hoy vivo" data-ini="' + ini + '"><div class="ext">' + izq + '<div class="der"><small>Llega huésped</small><b>4 PM</b></div></div>' +
+        '<div class="pista"><i class="f"></i><i class="a"></i><i class="b"></i><i class="ya"></i></div><div class="lema"></div></div>';
+    }
+    return '<div class="vent hoy"><div class="ext">' + izq + '<div class="der"><small>Llega huésped</small><b>4 PM</b></div></div>' +
+      '<div class="pista"><i class="a"></i><i class="b"></i></div><div class="lema">' + lema + '</div></div>';
+  }
+  var dias = x.prox ? Math.round((fecha(x.prox) - fecha(x.dia)) / 86400000) : null;
+  var der = (dias !== null && dias <= 21) ? '<small>Próxima llegada</small><b>' + diaCorto(x.prox) + '</b>' : '<small>Próxima llegada</small><b>Sin fecha</b>';
+  var lema = dias === 1 ? 'Nadie entra ese día, llegan al día siguiente' : 'Nadie entra ese día, sin apuro';
+  return '<div class="vent"><div class="ext">' + izq + '<div class="der">' + der + '</div></div>' +
+    '<div class="pista"><i class="a"></i><i class="b"></i></div><div class="lema">' + lema + '</div></div>';
+}
+
+
+function horaHouston() {
+  var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  var h = 0, m = 0; p.forEach(function (x) { if (x.type === 'hour') h = +x.value; if (x.type === 'minute') m = +x.value; });
+  return h + m / 60;
+}
+function reloj() {
+  var ahora = horaHouston();
+  var vs = document.querySelectorAll('.vent.vivo');
+  for (var i = 0; i < vs.length; i++) {
+    var v = vs[i], ini = +v.getAttribute('data-ini'), fin = 16, total = fin - ini;
+    var desde = Math.max(ahora, ini), resta = fin - desde, pos = Math.min(1, Math.max(0, (desde - ini) / total));
+    var est = resta > 3 ? 'v' : (resta > 2 ? 'n' : 'r');
+    v.className = 'vent hoy vivo ' + est;
+    v.querySelector('.f').style.left = (pos * 100) + '%';
+    v.querySelector('.ya').style.left = (pos * 100) + '%';
+    v.querySelector('.ya').style.display = ahora > ini && resta > 0 ? '' : 'none';
+    var hh = Math.floor(resta + 1e-9), mm = Math.round((resta - hh) * 60);
+    if (mm === 60) { hh++; mm = 0; }
+    var txt = resta <= 0 ? 'Ya están por llegar' : (ahora < ini ? 'Desde las ' + v.querySelector('.izq b').textContent + ' tenés' : 'Quedan para limpiar');
+    var cant = resta <= 0 ? '' : (hh ? hh + ' h' : '') + (hh && mm ? ' ' : '') + (mm ? mm + ' min' : '');
+    v.querySelector('.lema').innerHTML = '<span>' + txt + '</span><b>' + cant + '</b>';
+  }
+}
+function pago(x) {
+  var t = (x.dir || '') + ' ' + (x.casa || '');
+  if (/truxillo|trendy|urban/i.test(t)) return 90;
+  if (/new orleans|modern|scandi/i.test(t)) return 110;
+  return null;
+}
+function plata(n) { return '$' + n.toLocaleString('en-US'); }
+function limp(n) { return n + (n === 1 ? ' limpieza' : ' limpiezas'); }
+
+function pintarHace() {
+  if (!ultimo) return;
+  var min = ultimo.act ? Math.round((Date.now() - ultimo.act) / 60000) : null;
+  var hace = min === null ? 'sin datos todavía' : (min < 1 ? 'recién' : (min < 60 ? 'hace ' + min + ' min' : 'hace ' + Math.round(min / 60) + ' h'));
+  document.getElementById('hace').textContent = 'Actualizado ' + hace;
+  document.getElementById('upd').className = 'upd' + ((min === null || min > 120) ? ' old' : '');
+}
+
+var LAPIZ = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+var DEMO = false;
+var CASAS = [['Trendy', 'Trendy Boho Stay', '2905 Truxillo St'], ['Urban', 'Urban Boho Escape', '2907 Truxillo St'], ['Modern', 'Modern Retreat', '4009 New Orleans St, Unidad A'], ['Scandi', 'Scandinavian Escape', '4009 New Orleans St, Unidad B']];
+var HORAS = ['Desde 8 AM', 'Desde 9 AM', 'Desde 10 AM', 'Desde 11 AM', 'Desde 12 PM', 'Desde 1 PM', 'Desde 2 PM', 'Desde 3 PM'];
+var abierto = null, quitando = null, agregando = false, aviso = '';
+function clave(x) { return x.dia + '|' + x.casa; }
+function casaPorNombre(n) { var r = null; CASAS.forEach(function (c) { if (c[1] === n) r = c; }); return r; }
+function isoDe(ymd) { return ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8); }
+function ymdIso(s) { return String(s || '').replace(/\D/g, ''); }
+function nomDia(ymd) { var f = fecha(ymd); return DIAS[f.getUTCDay()].toLowerCase() + ' ' + f.getUTCDate(); }
+function opcHoras(sel) {
+  var l = HORAS.slice(); if (sel && l.indexOf(sel) < 0) l.push(sel);
+  return l.map(function (h) { return '<option' + (h === sel ? ' selected' : '') + '>' + esc(h) + '</option>'; }).join('');
+}
+function form(x) {
+  var nuevo = !x;
+  var casaSel = nuevo ? '<label>Casa<select id="f-casa">' + CASAS.map(function (c) { return '<option value="' + c[1] + '">' + esc(c[1]) + '</option>'; }).join('') + '</select></label>' : '';
+  return '<div class="ed">' + casaSel +
+    '<label>Día<input type="date" id="f-dia" value="' + isoDe(nuevo ? ultimo.hoy : x.dia) + '" min="' + isoDe(ultimo.hoy) + '"></label>' +
+    '<label>Hora<select id="f-hora">' + opcHoras(nuevo ? 'Desde 11 AM' : x.hora) + '</select></label>' +
+    '<label>Nota para Josefa<input type="text" id="f-nota" maxlength="60" placeholder="Opcional" value="' + esc(nuevo ? '' : x.nota) + '"></label>' +
+    '<div class="bts"><button class="no" onclick="cerrar()">Cancelar</button><button class="si" onclick="' + (nuevo ? 'agregar()' : 'guardar()') + '">Guardar</button></div>' +
+    (nuevo ? '' : '<button class="quitar" onclick="pedirQuitar()">Quitar esta limpieza</button>') + '</div>';
+}
+function pintar(d) {
+  ultimo = d; pintarHace();
+  var h = [], hoy = d.hoy, items = (d.items || []).filter(function (x) { return x.dia >= hoy; });
+  if (DEMO) h.push('<div class="demo">Prueba con tus limpiezas reales. Lo que cambies acá no se guarda.</div>');
+  if (aviso) h.push('<div class="ok">' + esc(aviso) + '</div>');
+  if (agregando) h.push('<div class="card nueva"><div class="cab"><div class="info"><div class="casa">Agregar limpieza</div></div></div>' + form(null) + '</div>');
+  else h.push('<button class="agregar" onclick="abrirAgregar()">+ Agregar limpieza</button>');
+  var cuenta = {}; items.forEach(function (x) { cuenta[x.dia] = (cuenta[x.dia] || 0) + 1; });
+  var diaActual = '';
+  items.forEach(function (x) {
+    if (x.dia !== diaActual) {
+      diaActual = x.dia;
+      var f = fecha(x.dia), dn = DIAS[f.getUTCDay()], fe = f.getUTCDate() + ' de ' + MESES[f.getUTCMonth()], prin, sec;
+      if (x.dia === hoy) { prin = 'Hoy'; sec = dn.toLowerCase() + ' ' + fe; }
+      else if (x.dia === sumarDias(hoy, 1)) { prin = 'Mañana'; sec = dn.toLowerCase() + ' ' + fe; }
+      else { prin = dn; sec = fe; }
+      var n = cuenta[x.dia];
+      h.push('<div class="dia"><div><span class="dprin">' + prin + '</span><span class="dsec">' + sec + '</span></div><span class="cuenta">' + n + (n === 1 ? ' casa' : ' casas') + '</span></div>');
+    }
+    var k = clave(x), ka = esc(k).replace(/'/g, '&#39;');
+    var m = String(x.hora).match(/^desde\s+(.+)$/i), hl = m ? 'Desde' : 'Hora', hv = m ? m[1] : x.hora;
+    var cuerpo;
+    if (quitando === k) {
+      cuerpo = '<div class="ed"><div class="preg">¿Quitar ' + esc(x.casa) + ' del ' + nomDia(x.dia) + '?</div><div class="bts"><button class="no" onclick="cerrar()">No</button><button class="rojo" onclick="quitar()">Sí, quitar</button></div></div>';
+    } else if (abierto === k) {
+      cuerpo = form(x);
+    } else {
+      cuerpo = (x.nota ? '<div class="nota">' + esc(x.nota) + '</div>' : '') + ventana(x, hl, hv);
+    }
+    h.push('<div class="card' + (abierto === k || quitando === k ? ' abierta' : '') + '"><div class="cab"><div class="info">' + (x.manual ? '<span class="etq man">Cambio manual</span>' : '') +
+      '<div class="casa">' + esc(x.casa) + '</div><div class="dir">' + PIN + '<span>' + esc(x.dir).replace(', ', '<br>') + '</span></div></div>' +
+      (abierto === k || quitando === k ? '' : '<button class="editar" aria-label="Editar" onclick="abrir(\'' + ka + '\')">' + LAPIZ + '<span>Editar</span></button>') + '</div>' + cuerpo + '</div>');
+  });
+  h.push('<div class="pie">Lo que cambies acá se ve en el link de Josefa en unos minutos<br>y no lo pisan los calendarios de Airbnb ni Vrbo</div>');
+  document.getElementById('lista').innerHTML = h.join('');
+  reloj();
+}
+function buscar(k) { var r = null; (ultimo.items || []).forEach(function (x) { if (clave(x) === k) r = x; }); return r; }
+function abrir(k) { abierto = k; quitando = null; agregando = false; aviso = ''; pintar(ultimo); }
+function abrirAgregar() { agregando = true; abierto = null; quitando = null; aviso = ''; pintar(ultimo); }
+function cerrar() { abierto = null; quitando = null; agregando = false; pintar(ultimo); }
+function pedirQuitar() { quitando = abierto; abierto = null; pintar(ultimo); }
+function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+// Cada cambio es una o dos filas en Ajustes: {dia, casa, hora, nota}; hora 'NO' quita.
+function enviar(filas, texto) {
+  aviso = 'Guardando\u2026'; cerrar();
+  fetch(API + '&accion=guardar&filas=' + encodeURIComponent(JSON.stringify(filas)) + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r || !r.ok) throw new Error('guardar');
+      aplicar(filas); aviso = texto + '. Josefa lo ve en su link en unos minutos.'; pintar(ultimo); cargar(true);
+    })
+    .catch(function () { aviso = 'No se pudo guardar. Prob\u00e1 de nuevo.'; pintar(ultimo); });
+}
+function aplicar(filas) {
+  filas.forEach(function (f) {
+    var c = casaPorNombre(f.casa), k = f.dia + '|' + f.casa;
+    ultimo.items = ultimo.items.filter(function (x) { return clave(x) !== k; });
+    if (f.hora !== 'NO') ultimo.items.push({ dia: f.dia, casa: f.casa, dir: c[2], hora: f.hora, nota: f.nota || '', entra: false, manual: true });
+  });
+  ultimo.items.sort(function (a, b) { return a.dia < b.dia ? -1 : a.dia > b.dia ? 1 : CASAS.indexOf(casaPorNombre(a.casa)) - CASAS.indexOf(casaPorNombre(b.casa)); });
+}
+function guardar() {
+  var x = buscar(abierto); if (!x) return;
+  var dia = ymdIso(val('f-dia')), hora = val('f-hora'), nota = val('f-nota').trim();
+  if (!dia || dia < ultimo.hoy) { aviso = 'Elegí un día de hoy en adelante.'; pintar(ultimo); return; }
+  var filas = [];
+  if (dia !== x.dia) filas.push({ dia: x.dia, casa: x.casa, hora: 'NO' });
+  filas.push({ dia: dia, casa: x.casa, hora: hora, nota: nota });
+  enviar(filas, dia !== x.dia ? x.casa + ' pasó al ' + nomDia(dia) : x.casa + ' del ' + nomDia(dia) + ' actualizada');
+}
+function agregar() {
+  var casa = val('f-casa'), dia = ymdIso(val('f-dia')), hora = val('f-hora'), nota = val('f-nota').trim();
+  if (!dia || dia < ultimo.hoy) { aviso = 'Elegí un día de hoy en adelante.'; pintar(ultimo); return; }
+  enviar([{ dia: dia, casa: casa, hora: hora, nota: nota }], casa + ' agregada el ' + nomDia(dia));
+}
+function quitar() {
+  var x = buscar(quitando); if (!x) return;
+  enviar([{ dia: x.dia, casa: x.casa, hora: 'NO' }], x.casa + ' del ' + nomDia(x.dia) + ' quitada');
+}
+var CLAVE = (location.hash.match(/k=([\w-]+)/) || [])[1] || '';
+var API = 'https://script.google.com/macros/s/AKfycbztPL9rE2d9-gJfdODHqskNlbRsN8dW_pp-8i4qD5pkMnNUvQzVBmT8rc6vscRN9FPfRQ/exec?k=' + CLAVE;
+function fallo(t) { document.getElementById('lista').innerHTML = '<div class="vacio">' + (t || 'No se pudo cargar. Prob\u00e1 de nuevo en un rato.') + '</div>'; }
+function cargar(forzar) {
+  if (!forzar && (abierto || quitando || agregando)) return;
+  if (!CLAVE) return fallo('Este link no es v\u00e1lido.');
+  fetch(API + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r || !r.ok) return fallo(r && r.error === 'clave' ? 'Este link no es v\u00e1lido.' : null);
+      var d = null; try { d = JSON.parse(r.d); } catch (e) {}
+      if (!d || !d.hoy) return fallo();
+      var man = {}; (r.man || []).forEach(function (k) { man[k] = 1; });
+      (d.items || []).forEach(function (x) { if (man[x.dia + '|' + x.casa]) x.manual = true; });
+      pintar(d);
+    })
+    .catch(function () { fallo(); });
+}
+cargar();
+setInterval(cargar, 5 * 60 * 1000);
+setInterval(pintarHace, 60 * 1000);
+setInterval(reloj, 30 * 1000);
+</script>
+</body>
+</html>
